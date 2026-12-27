@@ -283,6 +283,68 @@ body {
   .panel .big { font-size: 34px; }
   .btn { min-height: 46px; font-size: 18px; }
 }
+/* Shop and power-ups */
+.ibtn { position: relative; }
+.ibtn.on { background: var(--mint); color: #fff; }
+.ibtn:disabled { opacity: .45; }
+.ibadge {
+  position: absolute;
+  bottom: -3px;
+  inset-inline-end: -3px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 99px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 18px;
+  text-align: center;
+}
+.btn:disabled { opacity: .55; cursor: default; }
+.btn:disabled:active { transform: none; box-shadow: 0 5px 0 var(--accent-deep); }
+.btn.wa { background: #25d366; box-shadow: 0 5px 0 #128c4a; }
+.btn.wa:active { box-shadow: 0 2px 0 #128c4a; }
+.shop { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 8px; text-align: start; }
+.shop li { padding: 9px 10px; border-radius: 16px; background: #f3f8ff; }
+.sh-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sh-name { min-width: 0; font-family: var(--display); font-size: 17px; font-weight: 800; color: var(--ink); }
+.sh-price { flex: none; font-family: var(--display); font-size: 16px; font-weight: 800; color: var(--accent-deep); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.shop p.sh-desc { margin: 4px 0 6px; font-size: 13px; line-height: 1.5; text-align: start; }
+.sh-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sh-state { font-size: 13px; font-weight: 700; color: var(--muted); }
+.sh-state.own { color: #0f7a60; }
+.btn.sh-btn { width: auto; min-height: 40px; margin: 0; padding: 0 14px; font-size: 15px; flex: none; }
+.btn.sh-btn.alt { background: #fff; color: var(--ink); border: 2px solid var(--line); box-shadow: 0 3px 0 var(--line); }
+.buy { margin: 0 0 10px; padding: 12px; border-radius: 16px; background: #fff7ef; box-shadow: inset 0 0 0 2px #ffd7b8; text-align: start; }
+.buy[hidden] { display: none !important; }
+.buy h3 { margin: 0 0 6px; font-family: var(--display); font-size: 17px; font-weight: 800; color: var(--ink); }
+.buy p { margin: 0 0 8px; font-size: 14px; line-height: 1.6; }
+.buy .num { display: inline; margin: 0; font-size: 19px; }
+.buy .btn { margin: 0 0 8px; }
+.buy .row .btn { width: auto; margin: 0; flex: none; }
+.row { display: flex; gap: 8px; align-items: center; margin: 0 0 8px; }
+.code-in {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-align: center;
+  direction: ltr;
+}
+.code-in:focus-visible { outline: 3px solid var(--coin); outline-offset: 2px; }
+.msg { min-height: 1.4em; margin: 0 !important; font-size: 14px !important; font-weight: 700; line-height: 1.5 !important; color: var(--muted); }
+.msg.ok { color: #0f7a60; }
+.msg.bad { color: #c2185b; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
@@ -299,6 +361,7 @@ body {
         <svg class="heart" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21 C4 15 1 11 1 6.5 C1 3.4 3.4 1 6.5 1 C8.6 1 10.6 2.2 12 4 C13.4 2.2 15.4 1 17.5 1 C20.6 1 23 3.4 23 6.5 C23 11 20 15 12 21 Z"/></svg>
         <svg class="heart" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21 C4 15 1 11 1 6.5 C1 3.4 3.4 1 6.5 1 C8.6 1 10.6 2.2 12 4 C13.4 2.2 15.4 1 17.5 1 C20.6 1 23 3.4 23 6.5 C23 11 20 15 12 21 Z"/></svg>
         <svg class="heart" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21 C4 15 1 11 1 6.5 C1 3.4 3.4 1 6.5 1 C8.6 1 10.6 2.2 12 4 C13.4 2.2 15.4 1 17.5 1 C20.6 1 23 3.4 23 6.5 C23 11 20 15 12 21 Z"/></svg>
+        <svg class="heart" hidden viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21 C4 15 1 11 1 6.5 C1 3.4 3.4 1 6.5 1 C8.6 1 10.6 2.2 12 4 C13.4 2.2 15.4 1 17.5 1 C20.6 1 23 3.4 23 6.5 C23 11 20 15 12 21 Z"/></svg>
       </span>
     </div>
   </header>
@@ -319,6 +382,7 @@ body {
     <canvas id="game" role="img" aria-label="منطقة اللعب: اسحب يمين وشمال، أو دوس على المسار"></canvas>
 
     <div class="ibtns">
+      <button class="ibtn" id="slow-btn" type="button" aria-label="سرعة الحزام أبطأ" hidden>🐢<span class="ibadge" id="slow-n">0</span></button>
       <button class="ibtn" id="pause-btn" type="button" aria-label="وقّف مؤقت">⏸</button>
       <button class="ibtn" id="snd-btn" type="button" aria-label="اقفل الصوت">🔊</button>
     </div>
@@ -338,6 +402,7 @@ body {
         </ul>
         <p class="best-line" id="start-best"></p>
         <button class="btn" id="start-btn" type="button">ابدأ اللعب</button>
+        <button class="btn btn-alt" id="start-store" type="button">المتجر</button>
         <button class="btn btn-alt" id="start-support" type="button">ادعم المطور</button>
       </div>
     </div>
@@ -360,7 +425,47 @@ body {
         <h3 class="top-h">أحسن 5 نتايج على الجهاز</h3>
         <ol class="top5" id="over-top"></ol>
         <button class="btn" id="over-again" type="button">لعبة جديدة</button>
+        <button class="btn btn-alt" id="over-store" type="button">المتجر</button>
         <button class="btn btn-alt" id="over-support" type="button">ادعم المطور</button>
+      </div>
+    </div>
+
+    <div class="ov" id="ov-store" hidden>
+      <div class="panel">
+        <h2>المتجر</h2>
+        <p>اللعبة مجانية. الشراء اختياري، وبيفتح مميزات جوه اللعبة.</p>
+        <ul class="shop" id="shop-list">
+          <li data-item="shield">
+            <div class="sh-top"><span class="sh-name" data-f="name"></span><span class="sh-price" data-f="price"></span></div>
+            <p class="sh-desc" data-f="desc"></p>
+            <div class="sh-row"><span class="sh-state" data-f="state"></span><button class="btn btn-sm sh-btn" data-f="btn" type="button"></button></div>
+          </li>
+          <li data-item="slow">
+            <div class="sh-top"><span class="sh-name" data-f="name"></span><span class="sh-price" data-f="price"></span></div>
+            <p class="sh-desc" data-f="desc"></p>
+            <div class="sh-row"><span class="sh-state" data-f="state"></span><button class="btn btn-sm sh-btn" data-f="btn" type="button"></button></div>
+          </li>
+          <li data-item="skin">
+            <div class="sh-top"><span class="sh-name" data-f="name"></span><span class="sh-price" data-f="price"></span></div>
+            <p class="sh-desc" data-f="desc"></p>
+            <div class="sh-row"><span class="sh-state" data-f="state"></span><button class="btn btn-sm sh-btn" data-f="btn" type="button"></button></div>
+          </li>
+        </ul>
+        <section class="buy" id="buy" aria-labelledby="buy-h" hidden>
+          <h3 id="buy-h">اشتري: <span id="buy-name"></span></h3>
+          <p>حوّل المبلغ على فودافون كاش <strong class="num" dir="ltr">01009679391</strong> وابعت صورة التحويل واتساب على نفس الرقم واستلم الكود.</p>
+          <p>المبلغ: <strong id="buy-amt"></strong> جنيه مصري</p>
+          <div class="row"><button class="btn btn-alt btn-sm" id="copy-btn" type="button">انسخ الرقم</button></div>
+          <p class="msg" id="copy-msg" role="status"></p>
+          <a class="btn wa" id="wa-link" href="https://wa.me/201009679391" target="_blank" rel="noopener">ابعت الصورة على واتساب</a>
+          <h3>اكتب الكود اللي استلمته</h3>
+          <div class="row">
+            <input class="code-in" id="code-in" type="text" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="الكود" aria-label="كود التفعيل">
+            <button class="btn btn-sm" id="code-btn" type="button">فعّل</button>
+          </div>
+          <p class="msg" id="code-msg" role="status" aria-live="polite"></p>
+        </section>
+        <button class="btn btn-alt" id="store-back" type="button">رجوع</button>
       </div>
     </div>
 
@@ -402,6 +507,22 @@ body {
   // Forbidden items: never catch these
   var FORBID = ['🔪', '🔋', '🧴'];
 
+  // ===== إعدادات المتجر: عدّل الأسعار هنا بس =====
+  // الأسعار بالجنيه المصري. الدفع بالتحويل على فودافون كاش.
+  // الكود بيتفحص من هاش SHA-256 مع الملح، والأكواد نفسها مش موجودة في الصفحة.
+  var PRICE = { shield: 30, slow: 60, skin: 100 };
+  var SHOP = {
+    phone: '01009679391',
+    whatsapp: '201009679391',
+    salt: 'baggage-rush|4820de86703853b2|',
+    items: {
+      shield: { name: 'شنطة الحظ', desc: 'بتبدأ كل لعبة بقلب زيادة: 4 قلوب بدل 3.', hash: '2f87a017e4e5e78dc1b6a0071e52e0e53c78e2c94a5dbce0a63432a985284343' },
+      slow: { name: 'سرعة الحزام أبطأ', desc: 'زرار 🐢 في اللعب بيبطّئ الحزام 4 ثواني، مرتين في كل لعبة.', hash: 'efe2e59619ff979a7fc4cff25bf82f7487a958472989b93832a9123899283c18' },
+      skin: { name: 'زي الموظف', desc: 'شكل جديد للعامل على الحزام: فيست أصفر وكاب كحلي.', hash: '5b5e92262287394b71a10b9e246be761ebde5df5fbcc745d32a3279a23d743c8' }
+    }
+  };
+  var SLOW_TIME = 4, SLOW_USES = 2, SLOW_MUL = 0.4, EXTRA_LIFE = 1;
+
   // ----- DOM -----
   function $(id) { return document.getElementById(id); }
   var canvas = $('game');
@@ -414,7 +535,9 @@ body {
   var flDot = $('fl-dot'), flName = $('fl-name'), flFill = $('fl-fill'), flProg = $('fl-prog');
   var lvlEl = $('lvl'), comboEl = $('combo'), hintEl = $('hint');
   var sndBtn = $('snd-btn'), pauseBtn = $('pause-btn');
-  var OV = { start: $('ov-start'), pause: $('ov-pause'), over: $('ov-over'), support: $('ov-support') };
+  var slowBtn = $('slow-btn'), slowN = $('slow-n');
+  var copyMsg = $('copy-msg'), codeMsg = $('code-msg'), codeIn = $('code-in'), buyEl = $('buy');
+  var OV = { start: $('ov-start'), pause: $('ov-pause'), over: $('ov-over'), support: $('ov-support'), store: $('ov-store') };
   var startBest = $('start-best');
   var overScore = $('over-score'), overLevel = $('over-level'), overFlights = $('over-flights');
   var overNew = $('over-new'), overTop = $('over-top');
@@ -445,6 +568,16 @@ body {
   top = top.filter(function (e) { return e && typeof e.s === 'number' && typeof e.l === 'number'; }).slice(0, TOP_N);
   var muted = getRaw(MUTE_KEY) === '1';
 
+  // ----- Shop unlocks (this device only) -----
+  var UNL_KEY = 'baggage-rush-unlocks';
+  var unl = loadJson(UNL_KEY, {});
+  if (!unl || typeof unl !== 'object') unl = {};
+  if (!unl.owned || typeof unl.owned !== 'object') unl.owned = {};
+  function owns(k) { return unl.owned[k] === true; }
+  function saveUnl() { saveJson(UNL_KEY, unl); }
+  function skinOn() { return owns('skin') && unl.skinOn !== false; }
+  function maxLives() { return LIVES_MAX + (owns('shield') ? EXTRA_LIFE : 0); }
+
   // ----- Run state -----
   var state = 'ready';             // ready | play | paused | over
   var score = 0, lives = LIVES_MAX, combo = 0, runCombo = 0;
@@ -455,6 +588,7 @@ body {
   var overShown = false, saved = false, newBest = false;
   var curOv = 'start', supportBack = 'start';
   var lastTs = 0;
+  var slowT = 0, slowUses = 0, storeBack = 'start', buyKey = null;
 
   // ----- Layout helpers -----
   function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
@@ -595,7 +729,8 @@ body {
 
   // ----- Game flow -----
   function resetRun() {
-    score = 0; lives = LIVES_MAX; combo = 0; runCombo = 0;
+    score = 0; lives = maxLives(); combo = 0; runCombo = 0;
+    slowT = 0; slowUses = owns('slow') ? SLOW_USES : 0;
     level = 1; flightsDone = 0;
     items = []; flying = []; parts = []; pops = [];
     lane = 1; loaderX = laneX(1);
@@ -675,6 +810,209 @@ body {
     showOv('over');
   }
 
+  // ----- Shop -----
+  function setMsg(el, text, kind) {
+    el.textContent = text;
+    el.className = 'msg' + (kind ? ' ' + kind : '');
+  }
+  // Codes: spaces, dashes and underscores ignored, letters case-insensitive, Arabic digits accepted.
+  function normCode(s) {
+    return String(s || '')
+      .replace(/[٠-٩]/g, function (d) { return String(d.charCodeAt(0) - 0x660); })
+      .replace(/[\s\-_]/g, '')
+      .toUpperCase();
+  }
+  // SHA-256 with crypto.subtle; a small pure-JS version when the browser blocks subtle.
+  function sha256Js(str) {
+    var K = [
+      0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+      0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+      0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+      0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+      0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+      0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+      0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+      0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+    ];
+    var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+    var m = [], i, c, d;
+    for (i = 0; i < str.length; i++) {
+      c = str.charCodeAt(i);
+      if (c >= 0xd800 && c < 0xdc00 && i + 1 < str.length) {
+        d = str.charCodeAt(i + 1);
+        if (d >= 0xdc00 && d < 0xe000) { c = 0x10000 + ((c - 0xd800) << 10) + (d - 0xdc00); i++; }
+      }
+      if (c < 0x80) m.push(c);
+      else if (c < 0x800) m.push(0xc0 | (c >> 6), 0x80 | (c & 63));
+      else if (c < 0x10000) m.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+      else m.push(0xf0 | (c >> 18), 0x80 | ((c >> 12) & 63), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+    }
+    var bitLen = m.length * 8;
+    m.push(0x80);
+    while (m.length % 64 !== 56) m.push(0);
+    var hi = Math.floor(bitLen / 0x100000000), lo = bitLen >>> 0;
+    m.push((hi >>> 24) & 255, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255,
+           (lo >>> 24) & 255, (lo >>> 16) & 255, (lo >>> 8) & 255, lo & 255);
+    var Wd = new Array(64), t, off;
+    for (off = 0; off < m.length; off += 64) {
+      for (t = 0; t < 16; t++) {
+        Wd[t] = (m[off + t * 4] << 24) | (m[off + t * 4 + 1] << 16) | (m[off + t * 4 + 2] << 8) | m[off + t * 4 + 3];
+      }
+      for (t = 16; t < 64; t++) {
+        var x = Wd[t - 15], y = Wd[t - 2];
+        var s0 = ((x >>> 7) | (x << 25)) ^ ((x >>> 18) | (x << 14)) ^ (x >>> 3);
+        var s1 = ((y >>> 17) | (y << 15)) ^ ((y >>> 19) | (y << 13)) ^ (y >>> 10);
+        Wd[t] = (Wd[t - 16] + s0 + Wd[t - 7] + s1) | 0;
+      }
+      var a = H[0], b = H[1], cc = H[2], dd = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+      for (t = 0; t < 64; t++) {
+        var S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+        var ch = (e & f) ^ (~e & g);
+        var t1 = (h + S1 + ch + K[t] + Wd[t]) | 0;
+        var S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+        var maj = (a & b) ^ (a & cc) ^ (b & cc);
+        var t2 = (S0 + maj) | 0;
+        h = g; g = f; f = e; e = (dd + t1) | 0;
+        dd = cc; cc = b; b = a; a = (t1 + t2) | 0;
+      }
+      H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + cc) | 0; H[3] = (H[3] + dd) | 0;
+      H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+    }
+    var out = '';
+    for (t = 0; t < 8; t++) out += ('00000000' + (H[t] >>> 0).toString(16)).slice(-8);
+    return out;
+  }
+  function sha256Hex(str) {
+    var subtle = window.crypto && window.crypto.subtle;
+    if (!subtle || !window.TextEncoder) return Promise.resolve(sha256Js(str));
+    var p;
+    try { p = subtle.digest('SHA-256', new TextEncoder().encode(str)); }
+    catch (e) { return Promise.resolve(sha256Js(str)); }
+    return p.then(function (buf) {
+      var arr = new Uint8Array(buf), out = '';
+      for (var i = 0; i < arr.length; i++) out += ('0' + arr[i].toString(16)).slice(-2);
+      return out;
+    }, function () { return sha256Js(str); });
+  }
+  function keyForCode(raw) {
+    var code = normCode(raw);
+    if (!code) return Promise.resolve(null);
+    return sha256Hex(SHOP.salt + code).then(function (h) {
+      var keys = Object.keys(SHOP.items);
+      for (var i = 0; i < keys.length; i++) if (SHOP.items[keys[i]].hash === h) return keys[i];
+      return null;
+    });
+  }
+  function waHref(key) {
+    var text = 'السلام عليكم، عايز أشتري «' + SHOP.items[key].name + '» بسعر ' + PRICE[key] + ' جنيه مصري. ' +
+      'حوّلت المبلغ، وهرفق صورة التحويل هنا. ممكن تبعتلي الكود؟';
+    return 'https://wa.me/' + SHOP.whatsapp + '?text=' + encodeURIComponent(text);
+  }
+  function copyNum() {
+    var num = SHOP.phone;
+    function report(ok) {
+      if (ok) setMsg(copyMsg, 'اتنسخ الرقم.', 'ok');
+      else setMsg(copyMsg, 'انسخ الرقم يدوي: ' + num, 'bad');
+    }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = num;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      report(ok);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(num).then(function () { report(true); }, fallback);
+    } else {
+      fallback();
+    }
+  }
+  function useSlow() {
+    if (state !== 'play' || !owns('slow') || slowUses <= 0 || slowT > 0) return;
+    slowUses--;
+    slowT = SLOW_TIME;
+    play('tick');
+    popup('الحزام بقى أبطأ', W / 2, H * 0.5, '#1fb58f', false);
+    hud();
+  }
+  function openStore() {
+    storeBack = curOv;
+    buyKey = null;
+    buyEl.hidden = true;
+    renderShop();
+    showOv('store');
+  }
+  function closeStore() { showOv(storeBack === 'store' ? 'start' : storeBack); }
+  function renderShop() {
+    var cards = document.querySelectorAll('#shop-list > li');
+    for (var i = 0; i < cards.length; i++) {
+      var li = cards[i], key = li.getAttribute('data-item'), it = SHOP.items[key];
+      li.querySelector('[data-f="name"]').textContent = it.name;
+      li.querySelector('[data-f="price"]').textContent = PRICE[key] + ' جنيه';
+      li.querySelector('[data-f="desc"]').textContent = it.desc;
+      var st = li.querySelector('[data-f="state"]'), btn = li.querySelector('[data-f="btn"]');
+      if (!owns(key)) {
+        st.textContent = 'مقفول';
+        st.className = 'sh-state';
+        btn.textContent = 'اشتري';
+        btn.className = 'btn btn-sm sh-btn';
+        btn.disabled = false;
+      } else if (key === 'skin') {
+        st.textContent = 'مفتوح عندك';
+        st.className = 'sh-state own';
+        btn.textContent = skinOn() ? 'شيل الزي' : 'البس الزي';
+        btn.className = 'btn btn-sm sh-btn alt';
+        btn.disabled = false;
+      } else {
+        st.textContent = 'مفتوح عندك';
+        st.className = 'sh-state own';
+        btn.textContent = 'تم';
+        btn.className = 'btn btn-sm sh-btn alt';
+        btn.disabled = true;
+      }
+    }
+  }
+  function onShopBtn(key) {
+    if (owns(key)) {
+      if (key === 'skin') { unl.skinOn = !skinOn(); saveUnl(); renderShop(); hud(); }
+      return;
+    }
+    buyKey = key;
+    $('buy-name').textContent = SHOP.items[key].name;
+    $('buy-amt').textContent = String(PRICE[key]);
+    $('wa-link').setAttribute('href', waHref(key));
+    setMsg(copyMsg, '', '');
+    setMsg(codeMsg, '', '');
+    codeIn.value = '';
+    buyEl.hidden = false;
+    buyEl.scrollIntoView({ block: 'nearest' });
+    codeIn.focus({ preventScroll: true });
+  }
+  function tryCode() {
+    if (!normCode(codeIn.value)) { setMsg(codeMsg, 'اكتب الكود الأول.', 'bad'); return; }
+    setMsg(codeMsg, 'جاري التحقق...', '');
+    keyForCode(codeIn.value).then(function (key) {
+      if (!key) { setMsg(codeMsg, 'الكود ده مش صح. اتأكد منه وجرب تاني.', 'bad'); return; }
+      var name = SHOP.items[key].name;
+      if (owns(key)) { setMsg(codeMsg, '«' + name + '» مفتوح عندك بالفعل.', 'ok'); return; }
+      unl.owned[key] = true;
+      if (key === 'skin') unl.skinOn = true;
+      saveUnl();
+      codeIn.value = '';
+      setMsg(codeMsg, 'تمام! «' + name + '» اتفتحت، وهتفضل محفوظة على الجهاز.', 'ok');
+      renderShop();
+      hud();
+    }).catch(function () {
+      setMsg(codeMsg, 'حصلت مشكلة في التحقق. جرب تاني.', 'bad');
+    });
+  }
+
   // ----- Overlays -----
   function showOv(k) {
     for (var n in OV) OV[n].hidden = (n !== k);
@@ -703,7 +1041,14 @@ body {
   function hud() {
     scoreEl.textContent = String(score);
     bestEl.textContent = String(Math.max(bestScore, score));
-    for (var i = 0; i < heartEls.length; i++) heartEls[i].classList.toggle('off', i >= lives);
+    for (var i = 0; i < heartEls.length; i++) {
+      if (i >= maxLives()) heartEls[i].setAttribute('hidden', ''); else heartEls[i].removeAttribute('hidden');
+      heartEls[i].classList.toggle('off', i >= lives);
+    }
+    slowBtn.hidden = !owns('slow');
+    slowN.textContent = String(slowUses);
+    slowBtn.classList.toggle('on', slowT > 0);
+    slowBtn.disabled = slowUses <= 0 && slowT <= 0;
     lvlEl.textContent = 'المستوى ' + level;
     if (flight) {
       flName.textContent = COLS[flight.col].name;
@@ -932,14 +1277,16 @@ body {
     ctx.arc(x + w * 0.3, y + h / 2, 7, 0, TAU);
     ctx.fill();
     var g = ctx.createLinearGradient(0, y - h / 2, 0, y + h / 2);
-    g.addColorStop(0, '#3b5577');
-    g.addColorStop(1, '#243552');
+    var st = skinOn();
+    g.addColorStop(0, st ? '#ffd23f' : '#3b5577');
+    g.addColorStop(1, st ? '#e0a000' : '#243552');
     ctx.fillStyle = g;
     rr(x - w / 2, y - h / 2, w, h, 9);
     ctx.fill();
-    ctx.fillStyle = '#ff7a2e';
+    ctx.fillStyle = st ? '#ffffff' : '#ff7a2e';
     rr(x - w / 2 + 4, y - h / 2 + 4, w - 8, 6, 3);
     ctx.fill();
+    if (st) { ctx.fillStyle = '#1d2b4f'; rr(x - w * 0.36, y - h / 2 - 9, w * 0.72, 10, 5); ctx.fill(); }
     ctx.fillStyle = '#bfe9ff';
     rr(x - w * 0.28, y - h / 2 + 13, w * 0.56, 11, 4);
     ctx.fill();
@@ -1008,17 +1355,23 @@ body {
     vt += dt;
     var LY = loadY();
     var speed = H * Math.min(0.55, 0.30 + 0.035 * (level - 1));
+    var g = dt;                       // game time: slowed down while the power-up runs
+    if (state === 'play' && slowT > 0) {
+      slowT -= dt;
+      g = dt * SLOW_MUL;
+      if (slowT <= 0) { slowT = 0; hud(); }
+    }
     if (state === 'play') {
-      spawnT -= dt;
+      spawnT -= g;
       if (spawnT <= 0) {
         spawnT = spawnItem() ? Math.max(0.6, 1.2 - 0.06 * (level - 1)) * rnd(0.85, 1.15) : 0.15;
       }
-      hintT -= dt;
+      hintT -= g;
       if (hintT <= 0) hintEl.hidden = true;
       for (var i = 0; i < items.length && state === 'play'; i++) {
         var it = items[i];
         if (it.res) continue;
-        it.y += speed * dt;
+        it.y += speed * g;
         if (it.y >= LY - 30 && it.lane === lane) onCatch(it);
         else if (it.y > LY + 40) onMiss(it);
       }
@@ -1119,12 +1472,26 @@ body {
   on('start-support', openSupport);
   on('over-support', openSupport);
   on('support-back', closeSupport);
+  on('start-store', openStore);
+  on('over-store', openStore);
+  on('store-back', closeStore);
+  on('slow-btn', useSlow);
+  on('copy-btn', copyNum);
+  on('code-btn', tryCode);
   on('snd-btn', function () {
     muted = !muted;
     setRaw(MUTE_KEY, muted ? '1' : '0');
     setMuteUI();
     if (!muted) { ensureAudio(); play('tick'); }
   });
+
+  var shopCards = document.querySelectorAll('#shop-list > li');
+  for (var sc = 0; sc < shopCards.length; sc++) {
+    (function (li) {
+      var key = li.getAttribute('data-item');
+      li.querySelector('[data-f="btn"]').addEventListener('click', function () { onShopBtn(key); });
+    })(shopCards[sc]);
+  }
 
   // ----- Boot -----
   if (window.ResizeObserver) new ResizeObserver(resize).observe(stage);
